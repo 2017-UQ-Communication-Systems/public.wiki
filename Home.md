@@ -1,0 +1,5 @@
+Welcome to the Public page for UQ Communication Systems. This page is mainly part of two courses at The University of Queensland: [COMS4105](http://www.uq.edu.au/study/course.html?course_code=COMS4105) (undergraduate level) and [COMS7410](http://www.uq.edu.au/study/course.html?course_code=COMS7410) (masters level).
+
+In this wiki we list some instructions for setting up the hardware, and some hints in developing under Matlab/Octave, Gnuradio or software defined radio (SDR) in general.
+
+As part of the course at UQ, students work with the RTL2832U dongles, which also function as low-cost software defined radios. Many of the pitfalls in setting up these devices in a wide variety of environments and operating systems have been solved, and so it is hoped that others (outside of UQ) also find this useful. 
