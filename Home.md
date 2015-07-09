@@ -21,11 +21,11 @@ After you have `dump.bin` you can read in the samples using you selected languag
 
 In Matlab/Octave you can use `read_complex_byte.m` (available in [this repository](https://github.com/UQ-Communication-Systems/public/blob/master/examples/read_complex_byte.m)). A little tutorial is available below:
 
-* [Reading in Samples](Reading-Data-Matlab-Octave)
+* [Reading in Samples](Guide-Reading-Data)
 
 ## Converting data
 
-* For MATLAB/Octave see [Converting Data](Converting-Data) for some guides on how to convert ASCII to bits for modulation (in LSB ordering).
+* For MATLAB/Octave see [Converting Data](Guide-Converting-Data) for some guides on how to convert ASCII to bits for modulation (in LSB ordering).
 * In Gnuradio, there is a `repack bits` block which does the same process.
 
 # General Hints
@@ -34,6 +34,6 @@ In this subject you should avoid "screenshots" as a way of adding figures to you
 
 In the repository you may also find several code snippets used in lectures.
 
-* [Plotting Spectrum Using PWelch](Pwelch-Usage)
-* [Exporting Figures in Octave](Exporting-Figures-Octave)
+* [Plotting Spectrum Using PWelch](Guide-Pwelch-Usage)
+* [Exporting Figures in Octave](Guide-Exporting-Figures-Octave)
 * Making graphs look nice
