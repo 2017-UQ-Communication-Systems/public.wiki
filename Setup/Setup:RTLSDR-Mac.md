@@ -13,7 +13,7 @@ For Mac OSX, RTL SDR is most easily installed by getting a pre-packaged GQRX pac
 
 ### Method 2 (For old Mac OS X - pre Mavericks)
 
- 1.  Download from the official website. Works well for all Mac OS X from version 10.5 to 10.8 - NOT 10.9 Mavericks though. [http://gqrx.dk/download](http://gqrx.dk/download)
+ 1.  Download from the installer from the official website: <http://gqrx.dk/download>. This works well for  Mac OS X from version 10.5 to 10.8 - NOT 10.9 Mavericks (or higher). 
  2. Install it (copy it to "Applications")
  3. Open Terminal, and type
 `/Applications/gqrx.app/Contents/MacOS/rtl_test -t`.
@@ -31,15 +31,15 @@ The output of **rtl-test**, is as below:
 
 To capture some samples can use the command line:
 
-	`/Applications/gqrx.app/Contents/MacOS/rtl_sdr -s 2e6 -f 110.9e6 -n 2e6 dump.bin`
+	/Applications/gqrx.app/Contents/MacOS/rtl_sdr -s 2e6 -f 110.9e6 -n 2e6 dump.bin
 
-Selected examples will capture 2 million samples (-n = number), at a sample rate of 2 megasamples/second (-s) and with a center frequency of 110.9 MHz (-f). Captures to dump.bin (which can be read by MATLAB, Octave, Gnuradio, or C/C++)
+Selected examples will capture 2 million samples (-n = number), at a sample rate of 2 megasamples/second (-s) and with a centre frequency of 110.9 MHz (-f). Captures to dump.bin (which can be read by MATLAB, Octave, Gnuradio, or C/C++)
 
 ## Using GQRX
 
 You can also use GQRX to listen to tune into certain stations, there are two ways to do this. If GQRX just bounces around, it has hanged, and it needs to be forced quit.
 
-**Method 1**: Use the rtl_tcp server, and GQRX via "RTL-SDR Spectrum Server"
+**Method 1**: Use the `rtl_tcp` server, and GQRX via "RTL-SDR Spectrum Server"
 `/Applications/gqrx.app/Contents/MacOS/rtl_tcp`
 * Start GQRX via the Finder
 * Click the power button in the top right hand corner, and then select a frequency to tune into. DAB stations cannot be fully visualized with only 1.5 MHz of BW which is the default BW (they also cannot be decoded).
