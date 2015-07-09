@@ -1,8 +1,8 @@
 # Setting up RTL SDR
 
-* [Windows](../Setup:RTLSDR:Windows/)
-* [Mac OSX](../Setup:RTLSDR:Mac)
-* [Linux](../Setup:RTLSDR:Linux)
+* [Windows](./Setup:RTLSDR:Windows/)
+* [Mac OSX](./Setup:RTLSDR:Mac)
+* [Linux](./Setup:RTLSDR:Linux)
 
 As part of the setup, you can use a spectrum viewer such as SDRSharp or GQRX. Both pieces of software can also decode FM/AM radio and play it using your sound card.
 
