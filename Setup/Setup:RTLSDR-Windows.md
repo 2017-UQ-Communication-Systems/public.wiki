@@ -6,7 +6,7 @@
  2. Run `install.bat` after extracting
  3. After plugging in the USB tuner, open "`zadig`" to configure the USB tuner. Make sure that the "List all devices" option is enabled under the Options tab.
 
-![RTLSDR Driver Windows](https://raw.githubusercontent.com/UQ-Communication-Systems/public/master/howto/howto-rtlsdr-usb-driver-windows.jpg)
+![Screenshot: RTLSDR Driver Windows](img/howto-rtlsdr-usb-driver-windows.jpg)
 
 Now, to get the command line utilities you can get the "pre-built" windows RTL-SDR files 
 
