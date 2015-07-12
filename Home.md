@@ -10,16 +10,9 @@ Where relevant, information from other Internet references are cited.
 
 See the [setup guides](Setup-Guides) page for links to setup RTLSDR, Octave, and Gnuradio.
 
-## Reading in Samples
+## Processing Captured Data
 
-After capturing samples with RTL SDR, you can use
-* MATLAB / Octave
-* GNURadio (Python/C++)
-* Raw C/C++ with a library such as ITPP
-
-After you have `dump.bin` you can read in the samples using you selected language:
-
-In Matlab/Octave you can use `read_complex_byte.m` (available in [this repository](https://github.com/UQ-Communication-Systems/public/blob/master/examples/read_complex_byte.m)). A little tutorial is available below:
+After capturing samples with RTL SDR (to something like `dump.bin`), you can use the language of your choice (MATLAB/Octave, GNUradio (Python/C++), Raw C/C++ with a library such as ITPP) to process it. See the guide below for more information:
 
 * [Reading in Samples](Guide-Reading-Data)
 
