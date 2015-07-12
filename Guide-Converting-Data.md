@@ -16,7 +16,7 @@ In Matlab/Octave we can use the `bitget` function to convert the ASCII character
 
 Note that we needed to convert the string into a number by adding `0` to it, and we want to output bits 1 to 8 in that order. Matlab/Octave always indexes arrays and bits from 1, therefore what normally would be called bit 0-7 is called 1-8. Here is a diagram of the meaning of each of those bits:
 
-![ASCII Character W](https://raw.githubusercontent.com/UQ-Communication-Systems/public/master/howto/howto-bit-ordering-ascii-char-W.jpg.png)
+![ASCII Character W](img/howto-bit-ordering-ascii-char-W.png)
 
 If we want to send BPSK information, then this is all we need. However if we want to send QPSK, or 16-QAM data, then we need to group bits into symbols.
 
