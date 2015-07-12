@@ -7,6 +7,8 @@ In Matlab/Octave you can read in the file by running:
     octave:1> x = read_complex_byte('dump.bin');
     octave:2> size(x);
 
+To get `read_complex_byte`, get `read_complex_byte.m` from [this repository](https://github.com/UQ-Communication-Systems/public/blob/master/examples/read_complex_byte.m). 
+
 Note: you must be in the same directory as the dump.bin, or you need to specify the full path name. Also, the extension can be anything, typically in this class we will be using _bin_ or _dat_ extensions.
 
 The size of `x`, should be 1x *number of samples captured*. You can see the first sample by typing in the following. Note that Matlab/Octave use 1 based indexing:
