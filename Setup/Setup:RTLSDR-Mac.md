@@ -48,6 +48,8 @@ To capture some samples can use the command line:
 
 Selected examples will capture 2 million samples (-n = number), at a sample rate of 2 megasamples/second (-s) and with a centre frequency of 110.9 MHz (-f). Captures to dump.bin (which can be read by MATLAB, Octave, Gnuradio, or C/C++)
 
+After a successful capture, you should have a file `dump.bin` which equals the number of samples multiplied by two bytes.
+
 ## Using GQRX
 
 You can also use GQRX to listen to tune into certain stations, there are two ways to do this. If GQRX just bounces around, it has hanged, and it needs to be forced quit.
