@@ -3,7 +3,7 @@
 ## Steps to install
 
  1. Get the Autoinstaller: [here](http://sdrsharp.com/downloads/sdr-install.zip).
- 2. Run `install.bat` after extracting
+ 2. Extract the whole zip file and run `install.bat` (This will install Zadig + SDRSharp)
  3. After plugging in the USB tuner, open "`zadig`" to configure the USB tuner. Make sure that the "List all devices" option is enabled under the Options tab.
 
 ![Screenshot: RTLSDR Driver Windows](img/howto-rtlsdr-usb-driver-windows.jpg)
@@ -46,7 +46,7 @@ The files inside the x32/x64 directories are as follows:
 
 ### Capturing and Displaying Data
 
-Before capturing data for your assignment, it is a good idea to have some real-time information about the signal. This is where the tool SDRSharp comes in - it can show the spectrum in two ways - a spectral density as well as a waterfall map.
+Before capturing data for your assignment, it is a good idea to have some real-time information about the signal. This is where the tool SDRSharp comes in (which you installed when getting the driver above) - it can show the spectrum in two ways - a spectral density as well as a waterfall map.
 
 In SDRSharp there are two main ways to connect to your tuner stick, via a "Spectrum Server" (aka RTL-SDR TCP), or directly - RTL-SDR USB. If you want to use the spectrum server, in the command line run `rtl_tcp`, and then connect to the spectrum server in SDRSharp. Otherwise just use the USB version.
 
@@ -71,3 +71,4 @@ After you have identified a signal in SDRSharp, you can then "stop" SDRSharp and
 * If one of the `rtl_*` programs needs to be stopped you can stop it with `Ctrl-C`
 * Getting an error message like "usb_open error -3, Fix the device permissions" usually means that you already have one program using RTL-SDR. You need to close the other program (or at least 'stop' it if it is something like SDRSharp).
 * Some anti-virus software doesn't like the idea of having alternative drivers for USB devices. So check that your anti-virus isn't deleting any files such as libusb-1.0.dll
+* If your virus scanner is breaking zadig, you can get it directly from the source: [here](http://zadig.akeo.ie/)
