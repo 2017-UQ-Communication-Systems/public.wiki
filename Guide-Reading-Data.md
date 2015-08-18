@@ -21,4 +21,8 @@ If you use the default arguments to the spectrum plot, you will get a plot with 
 
 ## Python/Gnuradio
 
+See the python notebook for a "pure python" version of read_complex_byte: [read_complex_byte](https://github.com/UQ-Communication-Systems/public/blob/master/python/read_complex_byte.ipynb)
+
+In Gnuradio you can simply use a file source (more details will be shown later).
+
 ## C++
