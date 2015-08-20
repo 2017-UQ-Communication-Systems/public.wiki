@@ -72,3 +72,15 @@ After you have identified a signal in SDRSharp, you can then "stop" SDRSharp and
 * Getting an error message like "usb_open error -3, Fix the device permissions" usually means that you already have one program using RTL-SDR. You need to close the other program (or at least 'stop' it if it is something like SDRSharp).
 * Some anti-virus software doesn't like the idea of having alternative drivers for USB devices. So check that your anti-virus isn't deleting any files such as libusb-1.0.dll
 * If your virus scanner is breaking zadig, you can get it directly from the source: [here](http://zadig.akeo.ie/)
+
+* Windows Powershell says it cannot load the file in current directory. Use .\rtl_sdr etc
+```
+The term 'rtl_sdr' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:8
++ rtl_sdr <<<<
+    + CategoryInfo          : ObjectNotFound: (rtl_sdr:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+
+Suggestion [3,General]: The command rtl_sdr was not found, but does exist in the current location. Windows PowerShell doesn't load commands from the current location by default. If you trust this command, instead type ".\rtl_sdr". See "get-help about_Command_Precedence" for more details.
+```
