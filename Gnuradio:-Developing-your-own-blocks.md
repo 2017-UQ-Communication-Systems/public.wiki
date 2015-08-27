@@ -169,3 +169,5 @@ Lastly, the work function is defined as follows:
            output_items[0][o] = 0 if decide > self.my_threshold else 1;
 
         return len(output_items[0])
+
+You can see the final two files inside the [repository](https://github.com/UQ-Communication-Systems/public/tree/master/gnuradio/python). As these files were made manually you will need to modify the XML file to include the correct path to your grc_gnuradio directory.
