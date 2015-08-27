@@ -4,6 +4,8 @@ You can create both Python and C++ modules. Python blocks are slower, and C++ bl
 
 Here we take an example of a modified BMC demodulator. The same module is made in Matlab/Octave, Python and pure C++.
 
+As most people are relatively familiar with Matlab code, we will use the [demodm2.m](https://github.com/UQ-Communication-Systems/public/blob/master/gnuradio/matlab/demodm2.m) function as a template for the next two sections. This example is a little more involved than more trivial ones often used to explain the progress. It requires initialization of two parameters, the number of samples per bit as well as the threshold used to distinguish ones and zeros.
+
 ## Creating a C++ Block
 
 The first step is to decide on your "module" name. There is a nice tool called `gr_modtool` for this. In the example below I've selected **uqcoms** as the module name. Next, I'm creating a block called **demodm2**. Note filenames with dashes in them will cause problems - avoid it if you can.
@@ -12,7 +14,7 @@ The first step is to decide on your "module" name. There is a nice tool called `
      $ cd uqcoms
      $ gr_modtool add demodm2
 
-We answer that the code type is `general`, and the argument list is `int samples_per_bit, float threshold`. See the end of this section for the output we expect to see. To be compatible with grc, the argument list cannot use `unsigned char` as a type. Using int, short, float, gr_complex is all OK.
+We answer that the code type is `general`, and the argument list is `int samples_per_bit, float threshold`. See the end of this section for the output we expect to see. To be compatible with grc, the argument list cannot use `unsigned char` as a type. Using int, short, float, gr_complex are all OK.
 
 Next we go into the `lib/` directory. There is a `demodm2_impl.cc` and `demodm2_impl.h`, which are the C++ code for the block we are writing.
 
@@ -45,10 +47,10 @@ Next, we modify the forecast function. As we have _samples_per_bit_ input sample
 
 Now the work function, replace <+ITYPE*> with float, and <+OTYPE*>  with unsigned char.
 
-Also, we can now add our code. Also, here is a side by side comparison of the MATLAB code that was provided for the introductory assignment in 2013 and the new C++ code: [DemodM2 inside MATLAB and C++](DemodM2-Comparison). The "work" function is actually really similar. The biggest difference is all the decorator functions which let you use this block as part of a larger system.
+Also, we can now add our code. Having the same purpose, each line of code in matlab has very similar code in the C++ function. The biggest difference between the two is that to make a gnuradio module many "decorator" functions are required to allow this block to be used as part of a larger system.
 
-I also recommend looking at the end result:
-[demodm2_impl.cc](https://github.com/UQ-Communication-Systems/util/blob/master/gnuradio/gr-uqcoms/lib/demodm2_impl.cc) in gnuradio/gr-uqcoms/lib/demodm2_impl.cc
+The final implementation in C++ is
+[demodm2_impl.cc](https://github.com/UQ-Communication-Systems/public/blob/master/gnuradio/gr-uqcoms/lib/demodm2_impl.cc) and is inside gnuradio/gr-uqcoms/lib/demodm2_impl.cc
 
 ### Building our code
 
@@ -62,22 +64,6 @@ After all the code is written we go to the root directory and build it:
     ldconfig
 
 So that this block works in gnuradio-companion we need to build an XML description for it. We can do this with the command `gr_modtool makexml demodm2`.
-
-Next we can now open gnuradio-companion, and add this new custom block. It will be in a group called 'UQCOMS'.
-
-See the example inside `/gnuradio/example/` for both a screenshot of the flowgraph as well as the GRC file:
-
-![Gnuradio Example](img/test-demodm2.png)
-
-NOTE: to get this image you can use File... Screen Capture.
-
-## Notes about Gnuradio Companion
-
-As we want to test a packet structure in Gnuradio-companion the most convenient way of doing this is using the vector source. This lets us specify a vector - very similarly to how we would inside Matlab/Octave or any other programming language.
-
-The vector source is turned into a stream with a `vector to stream` converter.
-
-NOTE: if you do not have a physical device such as a USRP, RTL-SDR etc then you MUST use a throttle somewhere in your flow graph to ensure smooth operation.
 
 ### Output from gr-modtool add
 
@@ -100,6 +86,24 @@ We get the following information coming up.
     Editing python/CMakeLists.txt...
     Adding file 'uq-coms_demodm2.xml'...
     Editing grc/CMakeLists.txt...
+
+## Notes about Gnuradio Companion
+
+Next we can now open gnuradio-companion, and add this new custom block. It will be in a group called 'UQCOMS'. (C++ version - note that the python version will be in UQComs)
+
+To test our module inside Gnuradio, follow the screenshot of the flowgraph in the figure below:
+
+![Gnuradio Example](img/test-demodm2.png)
+
+NOTE: to make your own images of your flowgrpahs you can use `File... Screen Capture.`.
+
+The basic flow graph includes `vector source` => `vector to stream` => `demodm2` => `throttle` => `char to float` => `scope sink`
+
+In the diagram you can see the input being specified as a vector source. This is a convenient way to specify a vector of inputs. Note that the vector has a length of `8` which means that two "bits" are being presented in this vector. The vector you specify is very similar to how you would test this in Matlab itself (or any other programming language).
+
+NOTE: the reason for using a throttle is that there is no physical device (eg SDR) connected to our flow graph. Without it, gnuradio will let the computer execute this as fast as possible, so to ensure smooth operation - use a throttle block!
+
+
 
 ## A Block in Python
 
