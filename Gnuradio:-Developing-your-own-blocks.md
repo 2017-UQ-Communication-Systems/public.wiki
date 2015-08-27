@@ -65,9 +65,9 @@ So that this block works in gnuradio-companion we need to build an XML descripti
 
 Next we can now open gnuradio-companion, and add this new custom block. It will be in a group called 'UQCOMS'.
 
-See the example inside `/gnuradio/example/' for both a screenshot of the flowgraph as well as the GRC file:
+See the example inside `/gnuradio/example/` for both a screenshot of the flowgraph as well as the GRC file:
 
-[Gnuradio Example](https://github.com/UQ-Communication-Systems/util/blob/master/gnuradio/example/test-demodm2.png)
+![Gnuradio Example](img/test-demodm2.png)
 
 NOTE: to get this image you can use File... Screen Capture.
 
@@ -104,3 +104,64 @@ We get the following information coming up.
 ## A Block in Python
 
 For python you can also use the tool `gr_modtool`. However to shortcut the process we can just create the XML file and python file separately.
+
+In the python file you need a class and at least a `work` function.
+
+To mirror the example above, the general block becomes a plain `gr.basic_block`, which means
+we need to implement the `forecast` and `general_work` functions.
+
+NOTE: if your input and output are completely synchronized, then you can use a `gr.sync_block` which means
+the forecast will know that # inputs = # outputs.
+
+
+The local variables would go right after the class definition.
+
+    my_samples_per_bit
+    my_threshold
+
+Then the class initializer would be
+
+    def __init__(self, samples_per_bit, threshold):
+        gr.basic_block.__init__(self,
+            name="demodm2",
+            in_sig=[numpy.float32],
+            out_sig=[numpy.int8])
+        self.my_threshold = threshold
+        self.my_samples_per_bit = samples_per_bit
+
+Next, the forecast function would be similar to the C++ one
+
+    def forecast(self, noutput_items, ninput_items_required):
+        n = noutput_items * self.my_samples_per_bit
+        ninput_items_required[0] = 1 if (n==0) else n
+
+Lastly, the work function is defined as follows:
+
+    def general_work(self, input_items, output_items):
+        inp = input_items[0]
+        i = 0
+        # until we run-out of space in the output - or the input.
+        for o in range(min(len(input_items[0]), len(output_items[0]))):
+           # for the oth output symbol, lets get out data
+           Ts = self.my_samples_per_bit # samples per bit
+           tsum = [0, 0, 0, 0]; # 4 parts of the bit.
+           for z in range(i, i+Ts/4):
+              tsum[0] += inp[z]
+           for z in range(i+Ts/4+1, i+Ts/2):
+              tsum[1] += inp[z]
+           for z in range(i+Ts/2+1, i+Ts*3/4):
+              tsum[2] += inp[z]
+           for z in range(i+Ts*3/4, i+Ts):
+              tsum[3] += inp[z]
+
+           i += Ts;
+
+           decide = numpy.abs((tsum[0]+tsum[2]) - (tsum[1]+tsum[3]));
+
+           # how to debug an output... NOT recommended if the data rate is high
+           # print "%d\n" % decide
+
+           # set output (note it is reversed like in the MATLAB/Octave code)
+           output_items[0][o] = 0 if decide > self.my_threshold else 1;
+
+        return len(output_items[0])
