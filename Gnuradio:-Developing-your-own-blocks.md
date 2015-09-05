@@ -139,7 +139,7 @@ Next, the forecast function would be similar to the C++ one
         n = noutput_items * self.my_samples_per_bit
         ninput_items_required[0] = 1 if (n==0) else n
 
-Lastly, the work function is defined as follows:
+Lastly, the work function is defined as follows. Note: we need to consume the input to make sure gnuradio knows we have finished with that amount of input.
 
     def general_work(self, input_items, output_items):
         inp = input_items[0]
@@ -168,6 +168,9 @@ Lastly, the work function is defined as follows:
            # set output (note it is reversed like in the MATLAB/Octave code)
            output_items[0][o] = 0 if decide > self.my_threshold else 1;
 
+        self.consume(0, len(output_items[0]))
         return len(output_items[0])
+
+If a block is a sync block, you do not need to manually consume, or write a forecast function.
 
 You can see the final two files inside the [repository](https://github.com/UQ-Communication-Systems/public/tree/master/gnuradio/python). As these files were made manually you will need to modify the XML file to include the correct path to your grc_gnuradio directory.
