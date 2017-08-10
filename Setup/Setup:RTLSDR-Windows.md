@@ -2,8 +2,9 @@
 
 ## Steps to install
 
- 1. Get the Autoinstaller: [here](http://sdrsharp.com/downloads/sdr-install.zip).
- 2. Extract the whole zip file and run `install.bat` (This will install Zadig + SDRSharp)
+ 1. Get ZADIG: [here](http://zadig.akeo.ie/)
+ 2. Get SDRSharp: [here](http://airspy.com/download/)
+ 3. Run the installer for both.
  3. After plugging in the USB tuner, open "`zadig`" to configure the USB tuner. Make sure that the "List all devices" option is enabled under the Options tab.
 
 ![Screenshot: RTLSDR Driver Windows](img/howto-rtlsdr-usb-driver-windows.jpg)
