@@ -1,3 +1,5 @@
+## Characters to bits
+
 Let's consider the ascii character `W` in this example.
 
 ```
@@ -37,3 +39,7 @@ and for the character `W` the following outputs will occur:
 2 bits per symbol: `1 1 1 3`
 
 4 bits per symbol: `5 7`
+
+## Bits to characters
+
+Again, with the example 'W', which in decimal is `87`, you can use the `char()` function. This also works with an array of bytes, if you need to convert a whole word.
