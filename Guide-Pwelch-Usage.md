@@ -1,3 +1,5 @@
+To plot the spectrum of a real or complex signal, the `pwelch` function in Matlab is quite helpful. Below are a few examples of using it for different cases. Both Matlab/Octave and Python code is provided.
+
 # Matlab/Octave
 
 If you are using older than 2013 MATLAB, or just want to customise your spectrum plots, you can get the output of pwelch as follows:
